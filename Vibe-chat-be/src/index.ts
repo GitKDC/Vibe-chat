@@ -14,7 +14,7 @@ wss.on("connection", (socket) => {
     socket.on("message",(message) => {
         //@ts-ignore
         const parsedMessage = JSON.parse(message);
-        if(parsedMessage.type === "join"){
+        if(parsedMessage.type === "join-room"){
             allSockets.push({
                 socket,
                 room: parsedMessage.payload.roomId
